@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: pulsework-api
+    runtime: node
+    plan: free
+    rootDir: pulseworkai-main/sri-eshwar-final-project-2026
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SUPABASE_URL
+        value: https://hfhvcblvwdsnsyquolnz.supabase.co
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false

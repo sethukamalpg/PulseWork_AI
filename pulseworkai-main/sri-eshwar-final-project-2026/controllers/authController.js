@@ -77,13 +77,15 @@ exports.loginFunction = async (req, res) => {
       expiresIn: "1h",
     });
     const isHttps =
-      req.secure || req.headers["x-forwarded-proto"] === "https";
+      req.secure ||
+      req.headers["x-forwarded-proto"] === "https" ||
+      process.env.NODE_ENV === "production";
 
     res.cookie("pulseworks_token", token, {
       httpOnly: true,
       maxAge: 3600000,
       secure: isHttps,
-      sameSite: "lax",
+      sameSite: isHttps ? "none" : "lax",
     });
 
     return res.status(200).json({
